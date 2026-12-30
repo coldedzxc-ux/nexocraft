@@ -1,284 +1,54 @@
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NexoCraft — Официальный сайт сервера</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: 'Segoe UI', Tahoma, sans-serif;
-            background-color: #0d1117;
-            color: #ffffff;
-            text-align: center;
-        }
-        header {
-            background: linear-gradient(135deg, #00c6ff, #0072ff);
-            padding: 60px 20px;
-        }
-        header h1 {
-            margin: 0;
-            font-size: 48px;
-            letter-spacing: 2px;
-            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
-        }
-        .ip-box {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 12px 25px;
-            background: rgba(0, 0, 0, 0.45);
-            border-radius: 10px;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
-            border: 1px solid rgba(255,255,255,0.3);
-            transition: 0.2s;
-        }
-        .ip-box:hover {
-            background: rgba(0, 0, 0, 0.65);
-        }
-        .container {
-            max-width: 1150px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-        .section-title {
-            margin-top: 50px;
-            margin-bottom: 10px;
-            font-size: 32px;
-        }
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-            margin-top: 25px;
-        }
-        .card {
-            background: #161b22;
-            border: 1px solid #30363d;
-            border-radius: 14px;
-            padding: 25px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: 0.2s;
-        }
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: #00c6ff;
-            box-shadow: 0 8px 20px rgba(0, 198, 255, 0.15);
-        }
-        .card h3 {
-            margin-top: 0;
-            font-size: 24px;
-        }
-        .card ul {
-            list-style: none;
-            padding: 0;
-            margin: 15px 0;
-            color: #c9d1d9;
-            font-size: 15px;
-            line-height: 1.6;
-        }
-        .price {
-            font-size: 26px;
-            color: #00fff0;
-            font-weight: bold;
-            margin: 15px 0;
-        }
-        .btn {
-            display: inline-block;
-            padding: 12px 20px;
-            background: #0072ff;
-            color: #fff;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: 0.2s;
-        }
-        .btn:hover {
-            background: #005bb5;
-        }
-        .btn-gold {
-            background: #d97706;
-        }
-        .btn-gold:hover {
-            background: #b45309;
-        }
-        footer {
-            margin-top: 60px;
-            padding: 25px;
-            background: #161b22;
-            color: #8b949e;
-            border-top: 1px solid #30363d;
-        }
-    </style>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexoCraft — Официальный сайт</title>
+<style>
+body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #0d1117; color: #fff; text-align: center; }
+header { background: linear-gradient(135deg, #00c6ff, #0072ff); padding: 50px 20px; }
+header h1 { margin: 0; font-size: 46px; letter-spacing: 2px; }
+.ip-box { display: inline-block; margin-top: 20px; padding: 12px 25px; background: rgba(0,0,0,0.45); border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer; border: 1px solid rgba(255,255,255,0.3); }
+.container { max-width: 1150px; margin: 30px auto; padding: 0 20px; }
+.section-title { margin-top: 45px; font-size: 30px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; }
+.card { background: #161b22; border: 1px solid #30363d; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s; }
+.card:hover { transform: translateY(-5px); border-color: #00c6ff; }
+.card h3 { margin: 0; font-size: 24px; }
+.card ul { list-style: none; padding: 0; margin: 15px 0; color: #c9d1d9; font-size: 15px; line-height: 1.6; }
+.price { font-size: 25px; color: #00fff0; font-weight: bold; margin: 12px 0; }
+.btn { display: inline-block; padding: 11px 20px; background: #0072ff; color: #fff; text-decoration: none; border-radius: 8px; font-weight: bold; }
+.btn:hover { background: #005bb5; }
+.btn-gold { background: #d97706; }
+.btn-gold:hover { background: #b45309; }
+footer { margin-top: 50px; padding: 20px; background: #161b22; color: #8b949e; border-top: 1px solid #30363d; }
+</style>
 </head>
 <body>
-
-    <header>
-        <h1>NexoCraft</h1>
-        <p>Сервер выживания с донат-кейсами, приватами и АФК-фармом</p>
-        <div class="ip-box" onclick="navigator.clipboard.writeText('твой_айпи.aternos.me'); alert('IP сервера скопирован!')">
-            IP: coldedanet.aternos.me (Нажми, чтобы скопировать)
-        </div>
-    </header>
-
-    <div class="container">
-        <h2 class="section-title">Донат-привилегии</h2>
-        <div class="cards">
-
-            <div class="card">
-                <div>
-                    <h3 style="color: #ffff55;">[Старт]</h3>
-                    <ul>
-                        <li>• Префикс [Старт] в чате и табе</li>
-                        <li>• Стартовый набор /kit start</li>
-                        <li>• Доступно 2 точки дома (/sethome)</li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="price">9 ₽</div>
-                    <a href="https://vk.ru" target="_blank" class="btn">Купить</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div>
-                    <h3 style="color: #55ff55;">[Вип]</h3>
-                    <ul>
-                        <li>• Префикс [Вип] и все права Старт</li>
-                        <li>• Режим полёта /fly и /hat</li>
-                        <li>• Набор /kit vip и 3 точки дома</li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="price">19 ₽</div>
-                    <a href="https://vk.ru" target="_blank" class="btn">Купить</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div>
-                    <h3 style="color: #55ffff;">[Про]</h3>
-                    <ul>
-                        <li>• Префикс [Про] и все права Вип</li>
-                        <li>• Лечение /heal и сытость /feed</li>
-                        <li>• Переносной верстак /workbench</li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="price">30 ₽</div>
-                    <a href="https://vk.ru" target="_blank" class="btn">Купить</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div>
-                    <h3 style="color: #ff55ff;">[Креатив]</h3>
-                    <ul>
-                        <li>• Префикс [Креатив] и все права Про</li>
-                        <li>• Режим творчества /gmc</li>
-                        <li>• Улучшенный набор /kit creative</li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="price">79 ₽</div>
-                    <a href="https://vk.ru" target="_blank" class="btn">Купить</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div>
-                    <h3 style="color: #00aaaa;">[Титан]</h3>
-                    <ul>
-                        <li>• Префикс [Титан] и права Креатива</li>
-                        <li>• Базовый доступ к WorldEdit (//set)</li>
-                        <li>• Набор /kit titan</li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="price">90 ₽</div>
-                    <a href="https://vk.ru" target="_blank" class="btn">Купить</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div>
-                    <h3 style="color: #ffaa00;">[Царь]</h3>
-                    <ul>
-                        <li>• Префикс [Царь] и права Титана</li>
-                        <li>• Режим бессмертия /god</li>
-                        <li>• Расширенный WorldEdit и /kit tsar</li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="price">129 ₽</div>
-                    <a href="https://vk.ru" target="_blank" class="btn">Купить</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div>
-                    <h3 style="color: #aa0000;">[Император]</h3>
-                    <ul>
-                        <li>• Префикс [Император] и права Царя</li>
-                        <li>• Выдача доната игрокам (/grant)</li>
-                        <li>• Редкий набор /kit imperator</li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="price">299 ₽</div>
-                    <a href="https://vk.ru" target="_blank" class="btn">Купить</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div>
-                    <h3 style="color: #ff5555;">[Президент]</h3>
-                    <ul>
-                        <li>• Префикс [Президент] и права Императора</li>
-                        <li>• Расширенный доступ к /grant</li>
-                        <li>• Премиум-набор /kit president</li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="price">449 ₽</div>
-                    <a href="https://vk.ru" target="_blank" class="btn">Купить</a>
-                </div>
-            </div>
-
-            <div class="card" style="border-color: #aa00aa;">
-                <div>
-                    <h3 style="color: #ff55ff;">[ULTRA]</h3>
-                    <ul>
-                        <li>• Максимальный префикс [ULTRA]</li>
-                        <li>• 99% команд сервера и полный /grant</li>
-                        <li>• Снятие лимитов WorldEdit</li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="price">999 ₽</div>
-                    <a href="https://vk.ru" target="_blank" class="btn">Купить</a>
-                </div>
-            </div>
-
-        </div>
-
-        <h2 class="section-title">Донат-кейсы</h2>
-        <div class="cards">
-
-            <div class="card" style="border-color: #ffaa00;">
-                <div>
-                    <h3 style="color: #ffaa00;">Кейс «Всё или ничего»</h3>
-                    <ul>
-                        <li>• Испытай удачу: только 2 приза!</li>
-                        <li>• Выпадает <b>[Вип]</b> (99%) или <b>[Император]</b> (1%)</li>
-                        <li>• Моментальное открытие на спавне</li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="price">19 ₽ / 1 ключ</div>
-                    <a href="https://vk.ru" target="_blank" class="btn btn-gold">Купить кейс</a>
-                </div>
-            </div>
-
-            <div class="card" style="border-color: #00fff0;">
-                <div>
+<header>
+<h1>NexoCraft</h1>
+<p>Сервер выживания с донат-кейсами, приватами и АФК-фармом</p>
+<div class="ip-box" onclick="navigator.clipboard.writeText('coldedanet.aternos.me'); alert('IP coldedanet.aternos.me скопирован!')">IP: coldedanet.aternos.me (Нажми, чтобы скопировать)</div>
+</header>
+<div class="container">
+<h2 class="section-title">Донат-привилегии</h2>
+<div class="cards">
+<div class="card"><div><h3 style="color:#ffff55;">[Старт]</h3><ul><li>• Префикс [Старт] в чате и табе</li><li>• Стартовый набор /kit start</li><li>• Доступно 2 точки дома (/sethome)</li></ul></div><div><div class="price">9 ₽</div><a href="https://vk.ru/club244433802" target="_blank" class="btn">Купить</a></div></div>
+<div class="card"><div><h3 style="color:#55ff55;">[Вип]</h3><ul><li>• Префикс [Вип] и все права Старт</li><li>• Режим полёта /fly и /hat</li><li>• Набор /kit vip и 3 точки дома</li></ul></div><div><div class="price">19 ₽</div><a href="https://vk.ru/club244433802" target="_blank" class="btn">Купить</a></div></div>
+<div class="card"><div><h3 style="color:#55ffff;">[Про]</h3><ul><li>• Префикс [Про] и все права Вип</li><li>• Лечение /heal и сытость /feed</li><li>• Переносной верстак /workbench</li></ul></div><div><div class="price">30 ₽</div><a href="https://vk.ru/club244433802" target="_blank" class="btn">Купить</a></div></div>
+<div class="card"><div><h3 style="color:#ff55ff;">[Креатив]</h3><ul><li>• Префикс [Креатив] и все права Про</li><li>• Режим творчества /gmc</li><li>• Улучшенный набор /kit creative</li></ul></div><div><div class="price">79 ₽</div><a href="https://vk.ru/club244433802" target="_blank" class="btn">Купить</a></div></div>
+<div class="card"><div><h3 style="color:#00aaaa;">[Титан]</h3><ul><li>• Префикс [Титан] и права Креатива</li><li>• Базовый доступ к WorldEdit (//set)</li><li>• Набор /kit titan</li></ul></div><div><div class="price">90 ₽</div><a href="https://vk.ru/club244433802" target="_blank" class="btn">Купить</a></div></div>
+<div class="card"><div><h3 style="color:#ffaa00;">[Царь]</h3><ul><li>• Префикс [Царь] и права Титана</li><li>• Режим бессмертия /god</li><li>• Расширенный WorldEdit и /kit tsar</li></ul></div><div><div class="price">129 ₽</div><a href="https://vk.ru/club244433802" target="_blank" class="btn">Купить</a></div></div>
+<div class="card"><div><h3 style="color:#aa0000;">[Император]</h3><ul><li>• Префикс [Император] и права Царя</li><li>• Выдача доната игрокам (/grant)</li><li>• Редкий набор /kit imperator</li></ul></div><div><div class="price">299 ₽</div><a href="https://vk.ru/club244433802" target="_blank" class="btn">Купить</a></div></div>
+<div class="card"><div><h3 style="color:#ff5555;">[Президент]</h3><ul><li>• Префикс [Президент] и права Императора</li><li>• Расширенный доступ к /grant</li><li>• Премиум-набор /kit president</li></ul></div><div><div class="price">449 ₽</div><a href="https://vk.ru/club244433802" target="_blank" class="btn">Купить</a></div></div>
+<div class="card" style="border-color:#aa00aa;"><div><h3 style="color:#ff55ff;">[ULTRA]</h3><ul><li>• Максимальный префикс [ULTRA]</li><li>• 99% команд сервера и полный /grant</li><li>• Снятие лимитов WorldEdit</li></ul></div><div><div class="price">999 ₽</div><a href="https://vk.ru/club244433802" target="_blank" class="btn">Купить</a></div></div>
+</div>
+<h2 class="section-title">Донат-кейсы</h2>
+<div class="cards">
+<div class="card" style="border-color:#ffaa00;"><div><h3 style="color:#ffaa00;">Кейс «Всё или ничего»</h3><ul><li>• Испытай удачу: только 2 приза!</li><li>• Выпадает [Вип] (99%) или [Император] (1%)</li><li>• Моментальное открытие на спавне</li></ul></div><div><div class="price">19 ₽ / 1 ключ</div><a href="https://vk.ru/club244433802" target="_blank" class="btn btn-gold">Купить кейс</a></div></div>
+<div class="card" style="border-color:#00fff0;"><div><h3 style="color:#00fff0;">Донат-кейс</h3><ul><li>• Гарантированная привилегия внутри</li><li>• Выпадают: [Вип], [Про], [Креатив]</li><li>• Выгодный способ выбить дорогой донат</li></ul></div><div><div class="price">39 ₽ / 1 ключ</div><a href="https://vk.ru/club244433802" target="_blank" class="btn">Купить кейс</a></div></div>
+</div>
+</div>
+<footer>© 2026 NexoCraft | IP: coldedanet.aternos.me | <a href="https://vk.ru/club244433802" target="_blank" style="color:#00fff0;">Наша группа ВК</a></footer>
+</body>
+</html>
