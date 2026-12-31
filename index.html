@@ -1,54 +1,251 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NexoCraft — Официальный сайт</title>
-<style>
-body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #0d1117; color: #fff; text-align: center; }
-header { background: linear-gradient(135deg, #00c6ff, #0072ff); padding: 50px 20px; }
-header h1 { margin: 0; font-size: 46px; letter-spacing: 2px; }
-.ip-box { display: inline-block; margin-top: 20px; padding: 12px 25px; background: rgba(0,0,0,0.45); border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer; border: 1px solid rgba(255,255,255,0.3); }
-.container { max-width: 1150px; margin: 30px auto; padding: 0 20px; }
-.section-title { margin-top: 45px; font-size: 30px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; }
-.card { background: #161b22; border: 1px solid #30363d; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s; }
-.card:hover { transform: translateY(-5px); border-color: #00c6ff; }
-.card h3 { margin: 0; font-size: 24px; }
-.card ul { list-style: none; padding: 0; margin: 15px 0; color: #c9d1d9; font-size: 15px; line-height: 1.6; }
-.price { font-size: 25px; color: #00fff0; font-weight: bold; margin: 12px 0; }
-.btn { display: inline-block; padding: 11px 20px; background: #0072ff; color: #fff; text-decoration: none; border-radius: 8px; font-weight: bold; }
-.btn:hover { background: #005bb5; }
-.btn-gold { background: #d97706; }
-.btn-gold:hover { background: #b45309; }
-footer { margin-top: 50px; padding: 20px; background: #161b22; color: #8b949e; border-top: 1px solid #30363d; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexoCraft — Магазин привилегий и кейсов</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body {
+            min-height: 150vh;
+            background: #05080f;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 20px 80px;
+            overflow-x: hidden;
+        }
+        #nexocraft-rain {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .navbar {
+            width: 100%;
+            max-width: 1120px;
+            margin-top: 20px;
+            padding: 16px 28px;
+            border-radius: 16px;
+            background: rgba(10, 16, 28, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+        .server-ip {
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #7dd3fc;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .server-ip:hover { background: rgba(56, 189, 248, 0.3); }
+        .hero { text-align: center; margin: 50px 0 30px; text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85); }
+        .hero h1 { font-size: 2.6rem; font-weight: 800; margin-bottom: 10px; }
+        .hero p { color: #94a3b8; font-size: 1.08rem; }
+        .section-title {
+            width: 100%;
+            max-width: 1120px;
+            font-size: 1.55rem;
+            font-weight: 700;
+            margin: 45px 0 20px;
+            color: #e2e8f0;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+        }
+        .donate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 24px;
+            width: 100%;
+            max-width: 1120px;
+        }
+        .donate-card {
+            background: rgba(12, 18, 32, 0.42);
+            backdrop-filter: blur(18px) saturate(135%);
+            -webkit-backdrop-filter: blur(18px) saturate(135%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-top: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 18px;
+            padding: 26px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .donate-card:hover { transform: translateY(-6px); border-color: rgba(56, 189, 248, 0.55); }
+        .rank-tag {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            background: rgba(56, 189, 248, 0.18);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+        }
+        .rank-title { font-size: 1.45rem; font-weight: 700; margin-bottom: 10px; }
+        .rank-desc { color: #cbd5e1; font-size: 0.94rem; line-height: 1.55; margin-bottom: 24px; }
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 16px;
+        }
+        .price { font-size: 1.35rem; font-weight: 800; color: #4ade80; }
+        .btn-buy {
+            background: rgba(56, 189, 248, 0.22);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: #fff;
+            padding: 9px 22px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-buy:hover { background: rgba(56, 189, 248, 0.42); }
+    </style>
 </head>
 <body>
-<header>
-<h1>NexoCraft</h1>
-<p>Сервер выживания с донат-кейсами, приватами и АФК-фармом</p>
-<div class="ip-box" onclick="navigator.clipboard.writeText('coldedanet.aternos.me'); alert('IP coldedanet.aternos.me скопирован!')">IP: coldedanet.aternos.me (Нажми, чтобы скопировать)</div>
-</header>
-<div class="container">
-<h2 class="section-title">Донат-привилегии</h2>
-<div class="cards">
-<div class="card"><div><h3 style="color:#ffff55;">[Старт]</h3><ul><li>• Префикс [Старт] в чате и табе</li><li>• Стартовый набор /kit start</li><li>• Доступно 2 точки дома (/sethome)</li></ul></div><div><div class="price">9 ₽</div><a href="https://vk.ru" target="_blank" class="btn">Купить</a></div></div>
-<div class="card"><div><h3 style="color:#55ff55;">[Вип]</h3><ul><li>• Префикс [Вип] и все права Старт</li><li>• Режим полёта /fly и /hat</li><li>• Набор /kit vip и 3 точки дома</li></ul></div><div><div class="price">19 ₽</div><a href="https://vk.ru" target="_blank" class="btn">Купить</a></div></div>
-<div class="card"><div><h3 style="color:#55ffff;">[Про]</h3><ul><li>• Префикс [Про] и все права Вип</li><li>• Лечение /heal и сытость /feed</li><li>• Набор /kit pro и верстак /workbench</li></ul></div><div><div class="price">30 ₽</div><a href="https://vk.ru" target="_blank" class="btn">Купить</a></div></div>
-<div class="card"><div><h3 style="color:#ff55ff;">[Креатив]</h3><ul><li>• Префикс [Креатив] и все права Про</li><li>• Режим творчества /gmc</li><li>• Максимальный набор /kit creative</li></ul></div><div><div class="price">79 ₽</div><a href="https://vk.ru" target="_blank" class="btn">Купить</a></div></div>
-<div class="card"><div><h3 style="color:#00aaaa;">[Титан]</h3><ul><li>• Префикс [Титан] и права Креатива</li><li>• Базовый доступ к WorldEdit (//set)</li><li>• Больше регионов и точек дома</li></ul></div><div><div class="price">90 ₽</div><a href="https://vk.ru" target="_blank" class="btn">Купить</a></div></div>
-<div class="card"><div><h3 style="color:#ffaa00;">[Царь]</h3><ul><li>• Префикс [Царь] и права Титана</li><li>• Режим бессмертия /god</li><li>• Расширенный доступ к WorldEdit</li></ul></div><div><div class="price">129 ₽</div><a href="https://vk.ru" target="_blank" class="btn">Купить</a></div></div>
-<div class="card"><div><h3 style="color:#aa0000;">[Император]</h3><ul><li>• Префикс [Император] и права Царя</li><li>• Выдача доната игрокам (/grant)</li><li>• Смена погоды и времени (/day, /sun)</li></ul></div><div><div class="price">299 ₽</div><a href="https://vk.ru" target="_blank" class="btn">Купить</a></div></div>
-<div class="card"><div><h3 style="color:#ff5555;">[Президент]</h3><ul><li>• Префикс [Президент] и права Императора</li><li>• Расширенный доступ к /grant</li><li>• Модераторские команды (/kick, /mute)</li></ul></div><div><div class="price">449 ₽</div><a href="https://vk.ru" target="_blank" class="btn">Купить</a></div></div>
-<div class="card" style="border-color:#aa00aa;"><div><h3 style="color:#ff55ff;">[ULTRA]</h3><ul><li>• Максимальный префикс [ULTRA]</li><li>• 99% команд сервера и полный /grant</li><li>• Снятие лимитов WorldEdit</li></ul></div><div><div class="price">999 ₽</div><a href="https://vk.ru/club244433802" target="_blank" class="btn">Купить</a></div></div>
-</div>
-<h2 class="section-title">Донат-кейсы</h2>
-<div class="cards">
-<div class="card" style="border-color:#ffaa00;"><div><h3 style="color:#ffaa00;">Кейс «Всё или ничего»</h3><ul><li>• Испытай удачу: только 2 приза!</li><li>• Выпадает [Вип] (99%) или [Император] (1%)</li><li>• Моментальное открытие на спавне</li></ul></div><div><div class="price">19 ₽ / 1 ключ</div><a href="https://vk.ru" target="_blank" class="btn btn-gold">Купить кейс</a></div></div>
-<div class="card" style="border-color:#00fff0;"><div><h3 style="color:#00fff0;">Донат-кейс</h3><ul><li>• Гарантированная привилегия внутри</li><li>• Выпадают: [Вип], [Про], [Креатив]</li><li>• Выгодный способ выбить дорогой донат</li></ul></div><div><div class="price">39 ₽ / 1 ключ</div><a href="https://vk.ru" target="_blank" class="btn">Купить кейс</a></div></div>
-</div>
-</div>
-<footer>© 2026 NexoCraft | IP: coldedanet.aternos.me | <a href="https://vk.ru" target="_blank" style="color:#00fff0;">Наша группа ВК</a></footer>
+    <canvas id="nexocraft-rain"></canvas>
+
+    <header class="navbar">
+        <div class="logo">NexoCraft</div>
+        <div class="server-ip" onclick="navigator.clipboard.writeText('play.nexocraft.ru'); this.innerText='IP скопирован!'">
+            play.nexocraft.ru
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Магазин сервера NexoCraft</h1>
+        <p>Выберите привилегию или кейс — выдача на сервере происходит автоматически</p>
+    </section>
+
+    <h2 class="section-title">Привилегии</h2>
+    <main class="donate-grid">
+        <div class="donate-card">
+            <div><span class="rank-tag">Уровень 1</span><div class="rank-title">Старт</div><div class="rank-desc">Базовый набор выживания, 2 точки дома (/sethome) и доступ к /kit start.</div></div>
+            <div class="card-footer"><span class="price">9 ₽</span><button class="btn-buy">Купить</button></div>
+        </div>
+        <div class="donate-card">
+            <div><span class="rank-tag">Уровень 2</span><div class="rank-title">Вип</div><div class="rank-desc">Сохранение инвентаря, 4 точки дома, префикс [VIP] и доступ к /workbench.</div></div>
+            <div class="card-footer"><span class="price">19 ₽</span><button class="btn-buy">Купить</button></div>
+        </div>
+        <div class="donate-card">
+            <div><span class="rank-tag">Уровень 3</span><div class="rank-title">Про</div><div class="rank-desc">Полет (/fly), починка предметов (/repair), 6 точек дома и префикс [PRO].</div></div>
+            <div class="card-footer"><span class="price">30 ₽</span><button class="btn-buy">Купить</button></div>
+        </div>
+        <div class="donate-card">
+            <div><span class="rank-tag">Уровень 4</span><div class="rank-title">Креатив</div><div class="rank-desc">Творческий режим (/gm 1), доступ к WorldEdit и 10 точек дома.</div></div>
+            <div class="card-footer"><span class="price">79 ₽</span><button class="btn-buy">Купить</button></div>
+        </div>
+        <div class="donate-card">
+            <div><span class="rank-tag">Уровень 5</span><div class="rank-title">Титан</div><div class="rank-desc">Расширенные команды выживания, префикс [TITAN], 15 точек дома и крутой кит.</div></div>
+            <div class="card-footer"><span class="price">90 ₽</span><button class="btn-buy">Купить</button></div>
+        </div>
+        <div class="donate-card">
+            <div><span class="rank-tag">Уровень 6</span><div class="rank-title">Царь</div><div class="rank-desc">Царский статус, расширенные приваты, все базовые киты и префикс [ЦАРЬ].</div></div>
+            <div class="card-footer"><span class="price">129 ₽</span><button class="btn-buy">Купить</button></div>
+        </div>
+        <div class="donate-card">
+            <div><span class="rank-tag">Уровень 7</span><div class="rank-title">Император</div><div class="rank-desc">Выдача доната (/grant), все киты, приоритетный вход и уникальные возможности.</div></div>
+            <div class="card-footer"><span class="price">299 ₽</span><button class="btn-buy">Купить</button></div>
+        </div>
+        <div class="donate-card">
+            <div><span class="rank-tag">Уровень 8</span><div class="rank-title">Президент</div><div class="rank-desc">Почти безграничные возможности управления, префикс [ПРЕЗИДЕНТ] и редкие эффекты.</div></div>
+            <div class="card-footer"><span class="price">449 ₽</span><button class="btn-buy">Купить</button></div>
+        </div>
+        <div class="donate-card">
+            <div><span class="rank-tag">Максимум</span><div class="rank-title">Ультра</div><div class="rank-desc">Максимальный статус NexoCraft: все команды, полный /grant и статус [ULTRA].</div></div>
+            <div class="card-footer"><span class="price">999 ₽</span><button class="btn-buy">Купить</button></div>
+        </div>
+    </main>
+
+    <h2 class="section-title">Донат кейсы</h2>
+    <section class="donate-grid">
+        <div class="donate-card">
+            <div><span class="rank-tag">Кейс</span><div class="rank-title">Донат кейс</div><div class="rank-desc">Испытай удачу и выбей любую привилегию от «Старт» до «Титан» прямо на спавне!</div></div>
+            <div class="card-footer"><span class="price">19 ₽</span><button class="btn-buy">Купить</button></div>
+        </div>
+        <div class="donate-card">
+            <div><span class="rank-tag" style="color:#fde047;border-color:#fde04755">Элитный кейс</span><div class="rank-title">Донат кейс+</div><div class="rank-desc">Гарантированный дроп только из топовых привилегий: Император, Президент или Ультра!</div></div>
+            <div class="card-footer"><span class="price">199 ₽</span><button class="btn-buy">Купить</button></div>
+        </div>
+        <div class="donate-card">
+            <div><span class="rank-tag" style="color:#fda4af;border-color:#fda4af55">Риск и награда</span><div class="rank-title">Всё или ничего</div><div class="rank-desc">Шанс за копейки сорвать «Император», «Президент» или «Ультра» — либо уйти ни с чем.</div></div>
+            <div class="card-footer"><span class="price">39 ₽</span><button class="btn-buy">Купить</button></div>
+        </div>
+    </section>
+
+    <script>
+        const canvas = document.getElementById('nexocraft-rain');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+        let targetScroll = window.scrollY;
+        let currentScroll = window.scrollY;
+
+        window.addEventListener('resize', () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; });
+        window.addEventListener('scroll', () => { targetScroll = window.scrollY; }, { passive: true });
+
+        const drops = Array.from({ length: 360 }, () => {
+            const z = Math.pow(Math.random(), 1.45);
+            return { x: Math.random() * (width + 300) - 150, y: Math.random() * height, z, speed: 9 + z * 18, length: 10 + z * 26, thickness: 0.5 + z * 1.35, opacity: 0.08 + z * 0.34, wind: -1.7 - z * 2.5 };
+        });
+
+        function animate() {
+            const prevScroll = currentScroll;
+            currentScroll += (targetScroll - currentScroll) * 0.08;
+            const scrollDelta = currentScroll - prevScroll;
+
+            const shift = -currentScroll * 0.2;
+            const bgGrad = ctx.createLinearGradient(0, shift, 0, height + 250 + shift);
+            bgGrad.addColorStop(0, '#04070e'); bgGrad.addColorStop(0.5, '#0b1426'); bgGrad.addColorStop(1, '#060b14');
+            ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, width, height);
+
+            ctx.lineCap = 'round';
+            for (const d of drops) {
+                d.y -= scrollDelta * (0.1 + d.z * 0.25);
+                d.x += d.wind; d.y += d.speed;
+                if (d.y > height + 40) { d.y = -40; d.x = Math.random() * (width + 300) - 100; }
+                else if (d.y < -50) { d.y = height + 30; }
+                if (d.x < -150) d.x = width + 150; if (d.x > width + 150) d.x = -150;
+
+                const tailX = d.x - d.wind * (d.length / d.speed);
+                const tailY = d.y - d.length;
+                const grad = ctx.createLinearGradient(tailX, tailY, d.x, d.y);
+                grad.addColorStop(0, 'rgba(186, 224, 255, 0)');
+                grad.addColorStop(1, `rgba(210, 235, 255, ${d.opacity})`);
+                ctx.strokeStyle = grad; ctx.lineWidth = d.thickness;
+                ctx.beginPath(); ctx.moveTo(tailX, tailY); ctx.lineTo(d.x, d.y); ctx.stroke();
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
 </body>
 </html>
