@@ -248,4 +248,52 @@
         animate();
     </script>
 </body>
+    <!-- Окно ввода ника и перехода в ВК -->
+    <div id="buy-modal" style="display:none; position:fixed; inset:0; background:rgba(3,6,14,0.75); backdrop-filter:blur(8px); z-index:100; align-items:center; justify-content:center; padding:20px;">
+        <div style="background:rgba(15,23,42,0.92); border:1px solid rgba(56,189,248,0.45); border-radius:20px; padding:28px; width:100%; max-width:420px; box-shadow:0 20px 50px rgba(0,0,0,0.85); text-align:center;">
+            <h3 id="modal-title" style="font-size:1.5rem; margin-bottom:6px; color:#fff;">Покупка</h3>
+            <p id="modal-price" style="font-size:1.25rem; font-weight:800; color:#4ade80; margin-bottom:14px;">0 ₽</p>
+            <p style="font-size:0.88rem; color:#94a3b8; margin-bottom:16px;">Введите ник — текст заказа скопируется в буфер обмена, и откроется ваша группа ВК.</p>
+            <input id="player-nick" type="text" placeholder="Введите ваш игровой ник..." style="width:100%; padding:12px 16px; border-radius:12px; border:1px solid rgba(255,255,255,0.2); background:rgba(0,0,0,0.4); color:#fff; font-size:1rem; margin-bottom:16px; outline:none;">
+            <div style="display:flex; gap:12px;">
+                <button type="button" onclick="document.getElementById('buy-modal').style.display='none'" style="flex:1; padding:11px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:transparent; color:#cbd5e1; font-weight:600; cursor:pointer;">Отмена</button>
+                <a id="confirm-pay" href="#" target="_blank" style="flex:1; padding:11px; border-radius:10px; border:none; background:#38bdf8; color:#05080f; font-weight:700; cursor:pointer; text-decoration:none; display:inline-block;">Открыть ВК</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const VK_GROUP_URL = 'https://' + 'vk.ru/' + 'club244433802';
+        const payLink = document.getElementById('confirm-pay');
+        payLink.href = VK_GROUP_URL;
+
+        let selectedItem = '';
+        let selectedPrice = '';
+
+        document.querySelectorAll('.btn-buy').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const card = btn.closest('.donate-card');
+                selectedItem = card.querySelector('.rank-title').innerText;
+                selectedPrice = card.querySelector('.price').innerText;
+
+                document.getElementById('modal-title').innerText = 'Покупка: ' + selectedItem;
+                document.getElementById('modal-price').innerText = 'К оплате: ' + selectedPrice;
+                document.getElementById('buy-modal').style.display = 'flex';
+            });
+        });
+
+        payLink.addEventListener('click', (e) => {
+            const nick = document.getElementById('player-nick').value.trim();
+            if (!nick) {
+                e.preventDefault();
+                alert('Пожалуйста, введите ваш ник на сервере NexoCraft!');
+                return;
+            }
+            const orderText = `Здравствуйте! Хочу купить на NexoCraft:\nТовар: ${selectedItem} (${selectedPrice})\nМой ник: ${nick}`;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(orderText).catch(() => {});
+            }
+            document.getElementById('buy-modal').style.display = 'none';
+        });
+    </script>
 </html>
